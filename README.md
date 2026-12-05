@@ -8,6 +8,8 @@ Holographic optical tweezer arrays use a laser, a phase-only spatial light modul
 **Can feedback from measured trap intensities make a 10 × 10 array uniform to better than 1 % without losing efficiency, and where does it fail?**
 
 ## Model
+![setup](figures/fig_diagram.png)
+
 Laser (Gaussian beam) → SLM phase (256 × 256 pixels, 8-bit) → lens modeled as a Fourier transform (superposition of all pixel fields) → focal-plane intensity I ∝ |E|².
 The "real" system adds errors unknown to the hologram calculation: smooth lens aberration (0.3 rad RMS), the finite-pixel sinc² envelope, and 8-bit quantization.
 
