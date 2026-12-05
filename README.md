@@ -41,6 +41,11 @@ The "real" system adds errors unknown to the hologram calculation: smooth lens a
 
 ![sensitivity](figures/fig_sensitivity.png)
 
+## Extension: camera first, atoms last (`hybrid.py`)
+Camera feedback is fast but stalls at its own ~3 % per-trap bias; atom-based feedback is accurate but slow (~2.5 s per trap per round, scaled from Chew et al.). Starting with 5 camera rounds cuts the atom rounds needed to reach 1 % from 3 to 2 (10 × 10: 12.5 → 8.3 min; 15 × 15: 28 → 19 min). No gain at 5 × 5.
+
+![hybrid](figures/fig_hybrid.png)
+
 ## Assumptions
 2-D scalar paraxial optics; ideal Fourier-transform lens; error magnitudes are assumed, not measured; trap depth ∝ intensity; atom-based measurement modeled as a sensor with fixed relative error.
 
@@ -48,6 +53,7 @@ The "real" system adds errors unknown to the hologram calculation: smooth lens a
 ```bash
 pip install -r requirements.txt
 python run_experiments.py   # ~4 min; writes results.json and figures/
+python hybrid.py            # ~2 min; camera-then-atom extension
 ```
 Or open `tweezer_colab.ipynb` in Google Colab.
 

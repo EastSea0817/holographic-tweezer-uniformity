@@ -1,0 +1,48 @@
+{
+ "assumptions": {
+  "camera_bias": 0.03,
+  "camera_noise": 0.005,
+  "atom_noise": 0.003,
+  "camera_round_s": 1.0,
+  "atom_round_s_per_trap": 2.5
+ },
+ "camera only (15)": {
+  "final_rsd_median": 0.031764656868411484,
+  "eff_median": 0.7887209387077099
+ },
+ "atoms only (15)": {
+  "final_rsd_median": 0.0036661690747039266,
+  "eff_median": 0.7890089565116365
+ },
+ "hybrid: camera 5 + atoms 10": {
+  "final_rsd_median": 0.0037023594394357405,
+  "eff_median": 0.7889800693208195
+ },
+ "atom_rounds_to_1pct: atoms only": {
+  "median": 3.0,
+  "failed": 1,
+  "minutes_median": 12.5
+ },
+ "atom_rounds_to_1pct: hybrid (camera 5 first)": {
+  "median": 2.0,
+  "failed": 1,
+  "minutes_median": 8.333333333333334
+ },
+ "scaling_minutes_to_1pct": {
+  "n_side": [
+   5,
+   10,
+   15
+  ],
+  "atoms_only_min": [
+   2.0833333333333335,
+   12.5,
+   28.125
+  ],
+  "hybrid_min": [
+   2.0833333333333335,
+   8.333333333333334,
+   18.75
+  ]
+ }
+}
