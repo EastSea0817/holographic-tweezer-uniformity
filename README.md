@@ -33,7 +33,7 @@ The "real" system adds errors unknown to the hologram calculation: smooth lens a
 | Baseline: WGS only | 6.6 % | 79.4 % | 65 % |
 | Proposal: + feedback | **0.37 %** | 78.9 % | **78 %** |
 
-*efficiency × (shallowest trap / mean): the power left when the shallowest trap sets the laser budget. 1 of 12 runs stopped at 3.1 %. After feedback the 3 × 3-region power still varies by 1.6 %, which does not set the depth.
+*efficiency × (shallowest trap / mean): an approximate metric for the power left when the shallowest trap sets the laser budget, computed for this fixed 100-trap array. 1 of 12 runs stopped at 3.1 %. After feedback the 3 × 3-region power still varies by 1.6 %, which does not set the depth.
 
 ![before/after](figures/fig_before_after.png)
 
@@ -48,7 +48,7 @@ These thresholds come from this model's assumptions, not from real devices.
 ![sensitivity](figures/fig_sensitivity.png)
 
 ## Extension: camera first, atoms last (`hybrid.py`)
-Camera feedback is fast but stalls at its own ~3 % per-trap bias (3.1 %); atom-based feedback is accurate but each round is slow. Starting with 5 camera rounds cuts the atom rounds needed to reach 1 % from 3 to 2 at both 10 × 10 and 15 × 15 (median of 8 starts); no gain at 5 × 5. The saving is counted in rounds, not minutes: Chew et al. report only the total time of their atom stage (3 min for 4 % → 0.3 %, atoms measured in parallel), not a time per round.
+Camera feedback is fast but stalls at its own ~3 % per-trap bias (3.1 %); atom-based feedback is accurate but each round is slow. Starting with 5 camera rounds cuts the atom rounds needed to reach 1 % from 3 to 2 at 10 × 10 (median of successful runs; both methods succeed in 7 of 8 starts). At 15 × 15 successful runs also go 3 → 2, but the hybrid succeeds less often (6/8 vs 7/8) and both end near 0.6 %, so this needs further testing. No gain at 5 × 5 (8/8 each). The saving is counted in rounds, not minutes: Chew et al. report only the total time of their atom stage (3 min for 4 % → 0.3 %, atoms measured in parallel), not a time per round.
 
 ![hybrid](figures/fig_hybrid.png)
 
