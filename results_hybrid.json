@@ -3,46 +3,82 @@
   "camera_bias": 0.03,
   "camera_noise": 0.005,
   "atom_noise": 0.003,
-  "camera_round_s": 1.0,
-  "atom_round_s_per_trap": 2.5
+  "time_unit": "atom rounds (atoms measured in parallel; minutes per round not stated in Chew et al.)"
  },
  "camera only (15)": {
-  "final_rsd_median": 0.031764656868411484,
-  "eff_median": 0.7887209387077099
+  "final_rsd_median": 0.03131378021990566,
+  "eff_median": 0.7885547451848177
  },
  "atoms only (15)": {
-  "final_rsd_median": 0.0036661690747039266,
-  "eff_median": 0.7890089565116365
+  "final_rsd_median": 0.003680276069299447,
+  "eff_median": 0.7888729833264451
  },
  "hybrid: camera 5 + atoms 10": {
-  "final_rsd_median": 0.0037023594394357405,
-  "eff_median": 0.7889800693208195
+  "final_rsd_median": 0.0038755767504109256,
+  "eff_median": 0.7888962050167618
  },
- "atom_rounds_to_1pct: atoms only": {
-  "median": 3.0,
-  "failed": 1,
-  "minutes_median": 12.5
- },
- "atom_rounds_to_1pct: hybrid (camera 5 first)": {
-  "median": 2.0,
-  "failed": 1,
-  "minutes_median": 8.333333333333334
- },
- "scaling_minutes_to_1pct": {
-  "n_side": [
-   5,
-   10,
-   15
+ "atom_rounds_to_target": {
+  "n_traps": [
+   25,
+   100,
+   225
   ],
-  "atoms_only_min": [
-   2.0833333333333335,
-   12.5,
-   28.125
+  "seeds": 8,
+  "atoms_only_0.01": [
+   [
+    2.0,
+    0
+   ],
+   [
+    3.0,
+    1
+   ],
+   [
+    3.0,
+    1
+   ]
   ],
-  "hybrid_min": [
-   2.0833333333333335,
-   8.333333333333334,
-   18.75
+  "hybrid_0.01": [
+   [
+    2.0,
+    0
+   ],
+   [
+    2.0,
+    1
+   ],
+   [
+    2.0,
+    2
+   ]
+  ],
+  "atoms_only_0.005": [
+   [
+    3.0,
+    1
+   ],
+   [
+    4.0,
+    1
+   ],
+   [
+    NaN,
+    8
+   ]
+  ],
+  "hybrid_0.005": [
+   [
+    3.0,
+    1
+   ],
+   [
+    3.0,
+    1
+   ],
+   [
+    NaN,
+    8
+   ]
   ]
  }
 }

@@ -132,7 +132,7 @@ def feedback_wgs(A, ty, tx, system, rounds=15, meas_noise=0.003, seed=0, gain=0.
     for _ in range(rounds + 1):
         phase = hologram_from(w, theta, ty, tx, A)
         I_full = system.intensity(A, phase)
-        I = trap_power(I_full, ty, tx)
+        I = trap_depth(I_full, ty, tx)          # atoms sense the intensity at their own position
         history.append(metrics(I_full, ty, tx))
         I_meas = I * (1 + meas_noise * rng.standard_normal(I.shape))
         w = w * (np.mean(I_meas) / I_meas) ** (gain / 2)   # a <- a * sqrt(<I>/I_m)
@@ -149,12 +149,20 @@ def trap_power(I_full, ty, tx, r=1):
     return P
 
 
+def trap_depth(I_full, ty, tx):
+    """Peak intensity at each trap centre. Trap depth U = -Re(alpha) I / (2 eps0 c) is proportional
+    to THIS (not to the power collected around the spot), so uniformity is judged on it."""
+    return I_full[ty, tx]
+
+
 def metrics(I_full, ty, tx):
-    I = trap_power(I_full, ty, tx)
-    rsd = I.std() / I.mean()                    # uniformity (lower = better)
-    eff = I.sum()                               # fraction of input power in traps (P_in = 1)
-    usable = eff * I.min() / I.mean()           # power usable when the weakest trap sets the budget
-    return dict(rsd=rsd, eff=eff, usable=usable, Imin_over_mean=I.min() / I.mean())
+    D = trap_depth(I_full, ty, tx)
+    P = trap_power(I_full, ty, tx)
+    rsd = D.std() / D.mean()                    # trap-depth uniformity (lower = better)  <- success metric
+    rsd_region = P.std() / P.mean()             # spread of power collected in 3x3 region (secondary)
+    eff = P.sum()                               # fraction of input power in the trap regions (P_in = 1)
+    usable = eff * D.min() / D.mean()           # power usable when the shallowest trap sets the budget
+    return dict(rsd=rsd, rsd_region=rsd_region, eff=eff, usable=usable, Imin_over_mean=D.min() / D.mean())
 
 
 def run_pair(n_side=10, ab_rms=0.3, flicker=0.0, meas_noise=0.003, seed=0, rounds=15):

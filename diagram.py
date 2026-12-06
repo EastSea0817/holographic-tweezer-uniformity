@@ -48,4 +48,4 @@ ax.text(12.07, 1.65, "update weights\na ← a·√(⟨I⟩/Iₘ)\nnew hologram",
 ax.add_patch(FancyArrowPatch((12.07, 2.95), (12.07, 2.3), arrowstyle="-|>", mutation_scale=14, color="k"))
 ax.add_patch(FancyArrowPatch((11.3, 1.4), (3.4, 0.95), arrowstyle="-|>", mutation_scale=14, color="#2a9d55", connectionstyle="arc3,rad=-0.12", ls="--"))
 ax.text(5.0, -0.2, "proposal: feedback loop (baseline = no loop)", color="#2a9d55", ha="center", fontsize=9.5, weight="bold")
-fig.tight_layout(); fig.savefig("figures/fig_diagram.png", dpi=200)
+fig.tight_layout(); fig.savefig("/mnt/project-files/project3/figures/fig_diagram.png", dpi=200)
